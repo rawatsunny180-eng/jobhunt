@@ -1,0 +1,33 @@
+server:
+  port: 8090 # DevProfile uses 8080
+
+spring:
+  application:
+    name: jobhunt
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/jobhunt}
+    username: ${DB_USER:jobhunt}
+    password: ${DB_PASSWORD:jobhunt}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  # Must be the SAME value as in DevProfile's .env: DevProfile signs the login token, JobHunt checks it.
+  jwt-secret: ${JWT_SECRET}
+  devprofile-url: ${DEVPROFILE_URL:http://localhost:8081/api}
+  gemini:
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+  adzuna:
+    base-url: ${ADZUNA_BASE_URL:https://api.adzuna.com/v1/api}
+    app-id: ${ADZUNA_APP_ID:}
+    app-key: ${ADZUNA_APP_KEY:}
+    country: ${ADZUNA_COUNTRY:in}
+  greenhouse:
+    base-url: ${GREENHOUSE_BASE_URL:https://boards-api.greenhouse.io/v1}
+    boards: ${GREENHOUSE_BOARDS:phonepe,postman}
+  agent:
+    max-steps: ${AGENT_MAX_STEPS:12} # most Gemini calls one search may use
