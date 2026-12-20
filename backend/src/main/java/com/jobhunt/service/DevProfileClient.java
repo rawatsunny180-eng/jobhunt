@@ -11,7 +11,9 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
 
 // Talks to the DevProfile app's REST API. "auth" is the user's own "Bearer ..." header, passed on as it is,
@@ -109,10 +111,16 @@ public class DevProfileClient {
             return request.get();
         } catch (HttpClientErrorException.Unauthorized e) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Please sign in again.");
-        } catch (RestClientException e) {
-            log.warn("DevProfile call failed: {}", e.getClass().getSimpleName());
+        } catch (ResourceAccessException e) { // no connection at all: DevProfile is down or timed out
+            log.warn("DevProfile unreachable: {}", e.getClass().getSimpleName());
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                     "Can't reach DevProfile. Start it first, then try again.");
+        } catch (RestClientResponseException e) { // DevProfile answered, but with an error status (e.g. 500)
+            log.warn("DevProfile returned error status {}", e.getStatusCode().value());
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "DevProfile had a problem. Check its log.");
+        } catch (RestClientException e) { // DevProfile answered, but the reply could not be read
+            log.warn("DevProfile reply unreadable: {}", e.getClass().getSimpleName());
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "DevProfile had a problem. Check its log.");
         }
     }
 }
