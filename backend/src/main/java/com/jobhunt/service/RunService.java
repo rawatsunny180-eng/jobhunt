@@ -43,7 +43,7 @@ public class RunService {
     public synchronized RunDto start(Long userId, String auth, RunRequest req) {
         if (!gemini.ready()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Add GEMINI_API_KEY to .env first.");
         if (search.enabledSources().isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No job source is set up. Add your Adzuna keys to .env.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No job source is set up. Add JSEARCH_API_KEY to .env.");
         }
         if (runs.existsByUserIdAndStatus(userId, RunStatus.RUNNING)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A search is already running.");

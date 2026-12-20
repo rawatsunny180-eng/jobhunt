@@ -13,7 +13,7 @@ public class Job {
     private Long id;
 
     @Column(nullable = false)
-    private String source; // "Adzuna" or "Greenhouse"
+    private String source; // "JSearch" or "Greenhouse"
     @Column(name = "external_id", nullable = false)
     private String externalId;
 
@@ -26,11 +26,11 @@ public class Job {
     private String url;
     @Column(columnDefinition = "text")
     private String description;
-    private boolean partialDescription; // Adzuna only sends the first part of the description
+    private boolean partialDescription; // true = the source sent only the first part of the description
 
     private Long salaryMin; // rupees per year; null = not stated
     private Long salaryMax;
-    private boolean salaryEstimated; // true = Adzuna's guess, not from the employer
+    private boolean salaryEstimated; // true = the source's guess, not from the employer
     private Instant postedAt;
 
     public Long getId() { return id; }

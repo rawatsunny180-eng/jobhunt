@@ -11,7 +11,7 @@ flowchart LR
     Browser["Browser (React)"] --> Backend["Spring Boot backend"]
     Backend -->|"profile, skills, login"| DevProfile["DevProfile API"]
     Backend <-->|"agent loop"| Gemini["Gemini API"]
-    Backend --> Adzuna["Adzuna API"]
+    Backend --> JSearch["JSearch API"]
     Backend --> Greenhouse["Greenhouse job boards"]
     Backend --> DB[("PostgreSQL")]
 ```
@@ -22,7 +22,7 @@ Gemini calls `finish` or 12 steps are used.
 
 | Tool | What it does |
 |---|---|
-| `search_jobs` | Searches Adzuna and Greenhouse |
+| `search_jobs` | Searches JSearch and Greenhouse |
 | `read_jobs` | Opens up to 6 job descriptions |
 | `save_matches` | Saves which required skills you have and which you don't |
 | `finish` | Ends the search with a short summary |
@@ -44,7 +44,7 @@ React + Vite + Tailwind CSS, Docker Compose.
 2. Copy `.env.example` to `.env`.
 3. Copy `GOOGLE_CLIENT_ID` and `JWT_SECRET` from DevProfile's `.env`.
 4. Create a Gemini key at https://aistudio.google.com/apikey and put it in `GEMINI_API_KEY`.
-5. Sign up at https://developer.adzuna.com/signup and fill in `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
+5. Sign up at https://app.openwebninja.com, subscribe to JSearch and put the key in `JSEARCH_API_KEY`.
 6. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), open the same OAuth client
    and add `http://localhost:8082` under **Authorized JavaScript origins**.
 7. Run `docker compose up --build` and open **http://localhost:8082**.
@@ -65,7 +65,9 @@ phone and photo are not, unless you typed them into your summary or descriptions
 
 ## Known limitations
 
-- Adzuna sends only the start of each description, so some requirements can be missed.
+- JSearch's free plan allows 200 requests a month. Each search makes one request, results are kept for an hour,
+  and the agent may search at most 4 times per run.
+- JSearch salaries are shown only when the posting clearly states rupees per year.
 - Greenhouse covers only the companies listed in `GREENHOUSE_BOARDS`.
 - The AI decides which skills a job needs and can make mistakes. Read the posting before applying.
 - JobHunt finds jobs. It never applies for you.

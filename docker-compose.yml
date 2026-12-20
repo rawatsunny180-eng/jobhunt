@@ -27,8 +27,7 @@ services:
       DEVPROFILE_URL: ${DEVPROFILE_URL:-http://host.docker.internal:8081/api}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
-      ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
-      ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+      JSEARCH_API_KEY: ${JSEARCH_API_KEY:-}
       GREENHOUSE_BOARDS: ${GREENHOUSE_BOARDS:-phonepe,postman}
     extra_hosts:
       - "host.docker.internal:host-gateway"

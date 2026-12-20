@@ -24,7 +24,7 @@ Java 21, Spring Boot 3 (Maven), Spring Security + JWT, Spring Data JPA, PostgreS
 
 ## Never
 - Never open, print or commit `.env`. Keep `.env.example` up to date, without real values.
-- Never log full Adzuna URLs or request headers. They contain keys.
+- Never log JSearch request headers or full request details. The x-api-key header holds the key.
 - Never change files in DevProfile.
 - Never send the user's name, email or phone to Gemini.
 - Never let the AI set the score. `ScoreCalculator` does that.

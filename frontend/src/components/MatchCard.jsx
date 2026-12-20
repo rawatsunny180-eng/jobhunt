@@ -32,7 +32,7 @@ function Skills({ label, skills, className }) {
 
 export default function MatchCard({ match: m, isNew, onHide }) {
   const pay = salary(m.salaryMin, m.salaryMax)
-  const facts = [experience(m.minYears), pay && (m.salaryEstimated ? `${pay} (Adzuna estimate)` : pay), posted(m.postedAt)].filter(Boolean)
+  const facts = [experience(m.minYears), pay && (m.salaryEstimated ? `${pay} (estimate)` : pay), posted(m.postedAt)].filter(Boolean)
   const safeUrl = /^https?:\/\//.test(m.url ?? '') ? m.url : null // never open odd links such as javascript:
 
   return (
@@ -57,16 +57,15 @@ export default function MatchCard({ match: m, isNew, onHide }) {
         <summary className="cursor-pointer text-muted hover:text-text">How this score adds up</summary>
         <p className="mt-2 text-muted">
           Skills {m.skillScore} of 60, experience {m.experienceScore} of 25, location {m.locationScore} of 15.
-          {m.partialDescription && ' Adzuna shares only the start of the description, so check the full posting for more requirements.'}
+          {m.partialDescription && ' This site shares only the start of the description, so check the full posting for more requirements.'}
         </p>
       </details>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {safeUrl && <Button variant="secondary" href={safeUrl}>View job</Button>}
         <Button variant="ghost" onClick={() => onHide(m)}>Not interested</Button>
         <span className="ml-auto text-xs text-muted">
-          {m.source === 'Adzuna'
-            ? <a href="https://www.adzuna.in" target="_blank" rel="noopener noreferrer" className="inline-block min-w-[116px] py-1 text-right hover:text-text">Jobs by Adzuna</a>
-            : `From ${m.company}'s careers page`}
+          {/* JSearch links often go to LinkedIn or Shine, not the company's own page */}
+          {m.source === 'Greenhouse' ? `From ${m.company}'s careers page` : 'Found through JSearch'}
         </span>
       </div>
     </Card>

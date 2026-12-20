@@ -4,7 +4,7 @@
 You sign in with Google, enter a role, a city and an experience limit, and press Find jobs. A Gemini agent reads your DevProfile data, searches job sites, reads the postings and saves the ones it checked. Each job gets a score out of 100, the skills you have and the skills you are missing.
 
 - Profile data and login come from DevProfile, through its API. DevProfile must be running.
-- Jobs come from Adzuna and from company boards on Greenhouse.
+- Jobs come from JSearch and from company boards on Greenhouse.
 - The AI reads the jobs. Java calculates the score.
 - Not in this version: tailored resume, cover note, application tracker, daily automatic search.
 
@@ -46,7 +46,7 @@ Backend, frontend, Docker files and README are in the project folder.
 2. Copy `.env.example` to `.env`.
 3. Copy `GOOGLE_CLIENT_ID` and `JWT_SECRET` from `D:\devprofile\.env`. They must be exactly the same.
 4. Create a Gemini key at https://aistudio.google.com/apikey and put it in `GEMINI_API_KEY`.
-5. Sign up at https://developer.adzuna.com/signup and fill in `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
+5. Sign up at https://app.openwebninja.com, subscribe to JSearch and put the key in `JSEARCH_API_KEY`.
 6. In Google Cloud Console, open the same OAuth client and add `http://localhost:8082` under Authorized JavaScript origins.
 
 **Check:** `git status` says the folder is clean and does not list `.env`.
@@ -78,8 +78,8 @@ Backend, frontend, Docker files and README are in the project folder.
 **Prompt:** "Do step 4 of PLAN.md only. First explain in 5 lines how JobHunt logs in through DevProfile. Then help me test it and fix what fails."
 
 ## Step 5: Real job sources
-**Do:** test `AdzunaSource` and `GreenhouseSource` with real data, without Gemini. Add a temporary signed-in endpoint `GET /api/dev/search?q=java developer&city=Bengaluru` that calls `JobSearchService`, and a temporary button that shows the result. Fix wrong fields, city names and missing companies. Both temporary parts are removed in step 6.
-**Don't:** call Gemini, scrape websites, or print Adzuna URLs in the log (they contain the key).
+**Do:** test `JSearchSource` and `GreenhouseSource` with real data, without Gemini. Add a temporary signed-in endpoint `GET /api/dev/search?q=java developer&city=Bengaluru` that calls `JobSearchService`, and a temporary button that shows the result. Fix wrong fields, city names and missing companies. Both temporary parts are removed in step 6.
+**Don't:** call Gemini, scrape websites, or print JSearch request headers in the log (they contain the key). JSearch's free plan has 200 requests a month: test with only a few searches.
 **Check:**
 - Both sources return real jobs, or you know why one returned none.
 - Three job links open the right postings.
@@ -107,7 +107,7 @@ Backend, frontend, Docker files and README are in the project folder.
 ## Step 8: Handle failures and limits
 **Do:** check these cases and fix the bad ones:
 - The Gemini limit is reached in the middle of a search. Jobs already scored stay saved.
-- Adzuna is down or its keys are missing. The other source still works.
+- JSearch is down, its key is missing or the monthly limit is used up. The other source still works.
 - The backend restarts during a search. That search is marked as stopped and a new one can start.
 - Find jobs is pressed twice. Only one search runs.
 - No jobs are found. The page says so clearly.

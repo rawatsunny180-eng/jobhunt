@@ -56,8 +56,8 @@ Read this file only in frontend steps (step 9, and step 5 for its temporary butt
 
 ## Wording
 - Simple, short sentences, speaking to "you".
-- Say "Adzuna estimate" when a salary is not from the employer.
-- Keep the "Jobs by Adzuna" link on every Adzuna job. Adzuna's terms ask for it.
+- Say "estimate" when a salary is not from the employer.
+- Say "Found through JSearch" on JSearch jobs and "From <company>'s careers page" on Greenhouse jobs.
 - Never promise a result, such as "perfect job" or "you will get this".
 
 ## Motion

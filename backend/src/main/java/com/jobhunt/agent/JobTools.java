@@ -12,7 +12,7 @@ import java.util.*;
 // One JobTools object is made per search, so it can remember which jobs this search has seen.
 public class JobTools {
 
-    static final int MAX_SEARCHES = 6;
+    static final int MAX_SEARCHES = 4; // JSearch's free plan has only 200 requests a month
     private static final int MAX_LISTED = 15, MAX_READ = 6, DESCRIPTION_CHARS = 3500;
 
     private final ObjectMapper json;
