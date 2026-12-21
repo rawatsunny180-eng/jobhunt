@@ -75,17 +75,6 @@ export default function Dashboard() {
     }
   }
 
-  // TEMPORARY (step 5): run the job sources without Gemini. Each press uses one JSearch request
-  // (unless the same search ran in the last hour). Removed in step 6.
-  const [devResult, setDevResult] = useState(null)
-  const devSearch = async () => {
-    try {
-      setDevResult(await api(`/dev/search?q=${encodeURIComponent('java developer')}&city=Bengaluru&years=1`))
-    } catch (e) {
-      toast.error(e.message)
-    }
-  }
-
   if (loadError) {
     return (
       <Card className="mx-auto mt-16 max-w-md text-center">
@@ -117,27 +106,6 @@ export default function Dashboard() {
 
       <SearchForm running={running} disabled={!status.geminiReady} onSearch={search}
         defaults={{ role: run?.role ?? 'Java developer', location: run?.location ?? 'Bengaluru', maxYears: run?.maxYears ?? 1 }} />
-
-      {/* TEMPORARY (step 5) */}
-      <Card className="space-y-3 text-sm">
-        <Button variant="secondary" onClick={devSearch}>Test sources: java developer, Bengaluru, 1 year</Button>
-        {devResult && (
-          <div className="space-y-2">
-            <p className="text-muted">
-              {['JSearch', 'Greenhouse'].map((s) => `${s}: ${devResult.jobs.filter((j) => j.source === s).length}`).join(' · ')}
-              {devResult.failedSources.length > 0 && ` · Failed: ${devResult.failedSources.join(', ')}`}
-            </p>
-            <ul className="space-y-1">
-              {devResult.jobs.map((j) => (
-                <li key={j.id}>
-                  [{j.source}] <a href={/^https?:\/\//.test(j.url ?? '') ? j.url : undefined} target="_blank" rel="noopener noreferrer" className="underline hover:text-accent">{j.title}</a>
-                  {' '}· {j.company ?? '?'} · {j.location ?? '?'}{j.salaryMin ? ` · ₹${j.salaryMin}–${j.salaryMax}` : ''}{j.postedAt ? ` · ${j.postedAt.slice(0, 10)}` : ''}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </Card>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <aside className="space-y-6 lg:order-2">
