@@ -1,5 +1,5 @@
 server:
-  port: 8090 # DevProfile uses 8080
+  port: ${PORT:8090} # Render sets PORT; locally 8090 (DevProfile uses 8080)
 
 spring:
   application:
@@ -30,3 +30,5 @@ app:
     boards: ${GREENHOUSE_BOARDS:phonepe,postman}
   agent:
     max-steps: ${AGENT_MAX_STEPS:12} # most Gemini calls one search may use
+  # Deployment: the frontend's URL, allowed by CORS. Empty locally (same-site through the proxy).
+  frontend-url: ${FRONTEND_URL:}

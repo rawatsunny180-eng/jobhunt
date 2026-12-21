@@ -73,6 +73,31 @@ For development, run `docker compose up db`, then `mvn spring-boot:run` in `back
 keys as environment variables) and `npm install && npm run dev` in `frontend` (http://localhost:5174, also
 needs adding as an origin).
 
+## Deploy on Render
+
+Live: **https://jobhunt.onrender.com** (add the real link after deploying). It runs on Render's free plan,
+so the first visit after a quiet time can take about a minute while the server wakes up.
+DevProfile must already be live on Render, because JobHunt reads your data from it.
+
+1. **Database:** create a new free PostgreSQL database for JobHunt. Use its host and database name in
+   `DB_URL` (`jdbc:postgresql://<host>/<db>?sslmode=require`), and its user and password in `DB_USER` and `DB_PASSWORD`.
+2. **Backend:** a new Web Service from this repository, runtime Docker, root directory `backend`,
+   health check path `/api/health`. Environment variables:
+   - `DB_URL`, `DB_USER`, `DB_PASSWORD` from step 1
+   - `JWT_SECRET`: the SAME value DevProfile uses on Render
+   - `DEVPROFILE_URL`: DevProfile's Render backend address, ending in `/api`
+   - `GEMINI_API_KEY`, `JSEARCH_API_KEY`
+   - `FRONTEND_URL`: the frontend's address from step 3, no trailing slash
+3. **Frontend:** a new Static Site, root directory `frontend`, build command `npm ci && npm run build`,
+   publish directory `dist`. Add a rewrite rule from `/*` to `/index.html` so page reloads work.
+   Environment variables:
+   - `VITE_API_URL`: the backend's address ending in `/api`, e.g. `https://jobhunt-api.onrender.com/api`
+   - `GOOGLE_CLIENT_ID`: the same client id as DevProfile
+4. **Google sign-in:** in [Google Cloud Console](https://console.cloud.google.com/apis/credentials), open the same
+   OAuth client and add the frontend's Render address under **Authorized JavaScript origins**.
+
+Keys go only in Render's environment settings, never in the code.
+
 ## Tests
 
 `cd backend && mvn test`. The Docker build runs them too. They cover the agent loop with a scripted Gemini,

@@ -1,6 +1,10 @@
 // Small fetch wrapper: adds the login token and turns failures into readable messages.
 const TOKEN_KEY = 'jobhunt_token'
 
+// Backend base URL, fixed at build time. On Render set VITE_API_URL=https://<backend>.onrender.com/api.
+// Locally it is empty, so calls go to /api and the Vite dev proxy (or nginx in Docker) forwards them.
+export const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
+
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (t) => localStorage.setItem(TOKEN_KEY, t)
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY)
@@ -13,7 +17,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   const token = getToken()
   let res
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${API_BASE}${path}`, {
       method,
       headers: {
         ...(body ? { 'Content-Type': 'application/json' } : {}),
