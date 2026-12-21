@@ -123,3 +123,10 @@ phone and photo are not, unless you typed them into your summary or descriptions
   one. Read the posting before applying.
 - JSearch can list jobs that have already closed, and junk postings can still score high.
 - JobHunt finds jobs. It never applies for you.
+
+## License
+
+Copyright (c) 2026 Sunny Rawat. All rights reserved.
+
+This code is shared for viewing only. You may not copy, modify, deploy or use it
+without my written permission. See [LICENSE](LICENSE).
