@@ -32,3 +32,18 @@ Result: the years bug is fixed. Two problems remain:
 - The agent lists only some of the required skills, so scores come out too high.
 
 Known limitation: JSearch can list jobs that have already closed.
+
+## After fix 2: job level and full skill list (21 Dec 2026)
+
+Fix: Gemini must send a level (FRESHER, JUNIOR, MID, SENIOR), used only when the posting gives no years, and must list every required skill (up to 12).
+
+| # | Job and company | Score | Skills right? | Experience right? | Score fair? | What was wrong |
+|---|---|---|---|---|---|---|
+| 1 | Mega Walkin Drive - Java Developer, HCLTech | 45 (was 60) | Yes | Yes, "Asks for 6+ years" | Yes | Nothing. |
+| 2 | Junior Full-Stack Engineer, OMS Software | 43 | Yes | Yes, "Asks for 1+ year" | Yes | Nothing. Low because React, REST APIs and Git are not on my DevProfile yet. |
+| 3 | NeST Digital | 39 | Yes | Yes, "Asks for 1+ year" | Yes | Nothing. Same profile gap. |
+| 4 | Java Core, MVC Framework, soptech | 35 (was 60) | Mostly | Yes, "Asks for 2+ years" | Yes | Lists "Analytical Skills", which is not a technical skill. |
+
+**After fix 2:** 3 of 4 fully right (before: 0 of 5). Experience was right on 4 of 4 (before: 0 of 4).
+
+Still open: the agent can list a soft skill as a technical one; a junk posting ("Java Fresher Mail") scored 90 in the first check.
