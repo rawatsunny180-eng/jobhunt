@@ -1,5 +1,10 @@
 # JobHunt
 
+**Live app: https://jobhunt-5b5k.onrender.com**
+
+> The first visit can take a minute because the free servers need to wake up.
+> Only approved Google test users can sign in.
+
 An AI agent that finds jobs for you. It reads your skills, education and projects from
 DevProfile, searches job sites, reads the postings, gives each job a match score
 and shows which skills you are missing.
