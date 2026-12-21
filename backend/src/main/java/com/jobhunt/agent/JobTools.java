@@ -56,8 +56,8 @@ public class JobTools {
           "parameters":{"type":"object","properties":{
             "matches":{"type":"array","items":{"type":"object","properties":{
               "job_id":{"type":"integer"},
-              "matched_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile shows. Together with missing_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones."},
-              "missing_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile does not show. Together with matched_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones."},
+              "matched_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile shows. Together with missing_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones. Technical skills only. Leave the list empty if there are none; never write 'None'."},
+              "missing_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile does not show. Together with matched_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones. Technical skills only. Leave the list empty if there are none; never write 'None'."},
               "min_years":{"type":"integer","description":"Least years of experience asked for, as a plain number. 0 for fresher or graduate roles. -1 if the posting does not say."},
               "level":{"type":"string","enum":["FRESHER","JUNIOR","MID","SENIOR"],"description":"How senior the role is, judged from the wording. For example 'strong experience' or 'mentor junior developers' means MID or SENIOR."},
               "location_fit":{"type":"string","enum":["MATCH","REMOTE","DIFFERENT","UNKNOWN"]},
@@ -156,11 +156,15 @@ public class JobTools {
         return json.createObjectNode().put("ok", true);
     }
 
-    private static List<String> skills(JsonNode array) {
+    // Gemini sometimes writes one of these instead of leaving the list empty. Counted as a skill, it would change the score.
+    private static final Set<String> NOT_SKILLS = Set.of("", "none", "n/a", "na", "nil", "-");
+
+    static List<String> skills(JsonNode array) {
         Map<String, String> unique = new LinkedHashMap<>(); // "java" and "Java" count once
         for (JsonNode n : array) {
             String s = n.asText("").trim();
-            if (!s.isEmpty() && s.length() <= 60) unique.putIfAbsent(s.toLowerCase(Locale.ROOT), s);
+            String key = s.toLowerCase(Locale.ROOT);
+            if (!NOT_SKILLS.contains(key) && s.length() <= 60) unique.putIfAbsent(key, s);
         }
         return unique.values().stream().limit(15).toList();
     }
