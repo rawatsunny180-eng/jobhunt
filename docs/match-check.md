@@ -47,3 +47,9 @@ Fix: Gemini must send a level (FRESHER, JUNIOR, MID, SENIOR), used only when the
 **After fix 2:** 3 of 4 fully right (before: 0 of 5). Experience was right on 4 of 4 (before: 0 of 4).
 
 Still open: the agent can list a soft skill as a technical one; a junk posting ("Java Fresher Mail") scored 90 in the first check.
+
+## Failure tests (step 8, 21 Dec 2026)
+
+- **Find jobs pressed twice, Test A (UI):** passed. A fast double-click started one search; the button showed "Searching…" and no error appeared.
+- **Find jobs pressed twice, Test B (API):** passed. Two POST /api/runs calls sent at the same time returned [202, 409]: one search started, the second was refused.
+- **Not tested by hand:** a backend restart during a search, no jobs found, the Gemini limit and JSearch being down. They were skipped to save JSearch requests. The code for a restart (`RunStore.failInterruptedRuns`) exists but hasn't been tried.
