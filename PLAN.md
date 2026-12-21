@@ -143,6 +143,19 @@ One part per session. Ask Claude Code to explain the real file, then explain it 
 
 Put only features that work on your resume.
 
+## Step 12: Deploy on Render (after step 10)
+**Before:** the code is on GitHub. DevProfile is already live on Render.
+**Do (Claude Code):** prepare the code the way DevProfile was deployed (commit d35a76c in D:\devprofile): frontend API address from `VITE_API_URL`, backend CORS for `FRONTEND_URL`, `server.port` from Render's `PORT`, low JVM memory, new variables in `.env.example`, and a "Deploy on Render" section in the README.
+**Do (by hand):** a new free database for JobHunt, a backend web service (Docker, folder `backend`, health check `/api/health`), a frontend service, and JobHunt's Render address under Authorized JavaScript origins in Google Cloud Console.
+**Backend variables:** `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` (the SAME value DevProfile uses on Render), `DEVPROFILE_URL` (DevProfile's Render backend address ending in `/api`), `GEMINI_API_KEY`, `JSEARCH_API_KEY`, `FRONTEND_URL`.
+**Don't:** change DevProfile, or put keys in the code or the README.
+**Check:**
+- Sign in on the live JobHunt site with the same Google account as DevProfile, and your skills load.
+- One search finishes with scored jobs.
+- The README has the live link and says the first visit can be slow.
+
+**Prompt:** "Prepare JobHunt for deployment on Render, the same way DevProfile was deployed (see D:\devprofile, commit d35a76c). Only read DevProfile, don't change it. Tell me your plan first."
+
 ## Later ideas (only after step 11)
 - Daily automatic search
 - Tailored resume and cover note
