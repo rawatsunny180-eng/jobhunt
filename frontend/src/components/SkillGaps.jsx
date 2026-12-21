@@ -13,8 +13,8 @@ export default function SkillGaps({ matches }) {
         {gaps.map(([skill, count]) => (
           <li key={skill} className="text-sm">
             <div className="mb-1 flex justify-between gap-3">
-              <span>{skill}</span>
-              <span className="font-mono text-muted">{count} {count === 1 ? 'job' : 'jobs'}</span>
+              <span className="min-w-0 break-words">{skill}</span>
+              <span className="shrink-0 font-mono text-muted">{count} {count === 1 ? 'job' : 'jobs'}</span>
             </div>
             <div className="h-1.5 rounded-full bg-surface-2">
               <div className="h-full rounded-full bg-accent" style={{ width: `${(count / gaps[0][1]) * 100}%` }} />

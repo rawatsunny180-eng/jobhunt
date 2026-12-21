@@ -24,7 +24,7 @@ function Skills({ label, skills, className }) {
     <div>
       <p className="mb-1.5 text-xs text-muted">{label}</p>
       <ul className="flex flex-wrap gap-1.5">
-        {skills.map((s) => <li key={s} className={`rounded-full border px-2.5 py-0.5 text-xs ${className}`}>{s}</li>)}
+        {skills.map((s) => <li key={s} className={`max-w-full break-words rounded-full border px-2.5 py-0.5 text-xs ${className}`}>{s}</li>)}
       </ul>
     </div>
   )
@@ -40,15 +40,15 @@ export default function MatchCard({ match: m, isNew, onHide }) {
       <div className="flex items-start gap-4">
         <ScoreRing score={m.score} />
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold leading-snug">
+          <h3 className="break-words text-base font-semibold leading-snug">
             {m.title}
             {isNew && <span className="ml-2 inline-block rounded-full bg-accent/20 px-2 py-0.5 align-middle text-xs font-medium text-[#C4B5FD]">New</span>}
           </h3>
-          <p className="mt-0.5 text-sm text-muted">{[m.company, m.location].filter(Boolean).join(', ')}</p>
+          <p className="mt-0.5 break-words text-sm text-muted">{[m.company, m.location].filter(Boolean).join(', ')}</p>
           <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">{facts.map((f) => <span key={f}>{f}</span>)}</p>
         </div>
       </div>
-      <p className="mt-4 text-sm leading-relaxed">{m.reason}</p>
+      <p className="mt-4 break-words text-sm leading-relaxed">{m.reason}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Skills label="You have" skills={m.matchedSkills} className="border-good/40 bg-good/10" />
         <Skills label="You're missing" skills={m.missingSkills} className="border-fair/40 bg-fair/10" />

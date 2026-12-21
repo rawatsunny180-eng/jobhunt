@@ -28,7 +28,27 @@ Gemini calls `finish` or 12 steps are used.
 | `finish` | Ends the search with a short summary |
 
 **The score** (`service/ScoreCalculator.java`) is worked out in Java, not by the AI, so the same facts
-always give the same score: skills 60, experience 25, location 15.
+always give the same score. Gemini only reads the posting and reports facts: the required skills, the years asked
+(`min_years`, or -1 if none) and a level (FRESHER, JUNIOR, MID, SENIOR).
+
+| Part | Points | How |
+|---|---|---|
+| Skills | 60 | Your share of the required skills. No skills listed gives 30. |
+| Experience | 25 | Years asked within your choice: 25, one year over: 10, more: 0. With no years, the level decides: fresher or junior 25, mid 10, senior 0, unknown 15. |
+| Location | 15 | Same city or remote: 15, unknown: 7, different city: 0. |
+
+## Match quality
+
+The scores were checked by hand against real postings: [docs/match-check.md](docs/match-check.md).
+
+- Before the fixes, 0 of 5 jobs were scored fully right. The agent wrote the years in its reason but didn't fill
+  `min_years`, so most senior jobs counted as "experience not stated".
+- Fix 1 made `min_years` required and reads text like "5+" or "2-5". Fix 2 added the job level and asks for every
+  required skill (up to 12).
+- After the fixes, 3 of 4 jobs were fully right, and experience was right on 4 of 4.
+- Failure tests: pressing Find jobs twice starts only one search (the server returns 409 for the second). A search
+  stopped by a backend restart is marked as stopped when the app starts again (`RunStore.failInterruptedRuns`),
+  but that, and the "no jobs found" case, weren't tested by hand.
 
 **One login for both apps.** DevProfile checks your Google sign-in and creates a JWT. JobHunt checks that
 JWT with the same `JWT_SECRET` and uses it to ask DevProfile for your data.
@@ -69,5 +89,7 @@ phone and photo are not, unless you typed them into your summary or descriptions
   and the agent may search at most 4 times per run.
 - JSearch salaries are shown only when the posting clearly states rupees per year.
 - Greenhouse covers only the companies listed in `GREENHOUSE_BOARDS`.
-- The AI decides which skills a job needs and can make mistakes. Read the posting before applying.
+- The AI decides which skills a job needs and can make mistakes, for example listing a soft skill as a technical
+  one. Read the posting before applying.
+- JSearch can list jobs that have already closed, and junk postings can still score high.
 - JobHunt finds jobs. It never applies for you.

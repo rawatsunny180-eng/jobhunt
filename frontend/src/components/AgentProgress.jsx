@@ -10,7 +10,7 @@ export default function AgentProgress({ run }) {
         return (
           <li key={i} className="animate-enter flex items-start gap-3 text-sm">
             <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${current ? 'animate-pulse bg-accent-2' : 'bg-accent'}`} />
-            <span className={current ? '' : 'text-muted'}>{s}</span>
+            <span className={`min-w-0 break-words ${current ? '' : 'text-muted'}`}>{s}</span>
           </li>
         )
       })}
@@ -21,7 +21,7 @@ export default function AgentProgress({ run }) {
       <h2 className="text-lg font-semibold">
         {running ? 'The agent is working' : run.status === 'DONE' ? 'Last search' : 'The last search stopped'}
       </h2>
-      <p className="mb-4 mt-0.5 text-sm text-muted">{run.role} in {run.location}</p>
+      <p className="mb-4 mt-0.5 break-words text-sm text-muted">{run.role} in {run.location}</p>
       {run.error && <p className="mb-4 rounded-control border border-low/40 bg-low/10 px-3 py-2 text-sm">{run.error}</p>}
       {running ? steps : (
         <>
