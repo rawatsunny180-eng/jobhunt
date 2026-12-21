@@ -35,6 +35,8 @@ public class JobMatch {
     private List<String> missingSkills;
 
     private Integer minYears; // null = the posting doesn't say
+    @Enumerated(EnumType.STRING) // saved as text such as "SENIOR", not as a number
+    private JobLevel level;      // null on jobs saved before this field existed
     @Column(columnDefinition = "text")
     private String reason;
     private boolean hidden;
@@ -62,6 +64,8 @@ public class JobMatch {
     public void setMissingSkills(List<String> missingSkills) { this.missingSkills = missingSkills; }
     public Integer getMinYears() { return minYears; }
     public void setMinYears(Integer minYears) { this.minYears = minYears; }
+    public JobLevel getLevel() { return level; }
+    public void setLevel(JobLevel level) { this.level = level; }
     public String getReason() { return reason; }
     public void setReason(String reason) { this.reason = reason; }
     public boolean isHidden() { return hidden; }

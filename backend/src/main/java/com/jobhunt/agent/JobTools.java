@@ -56,12 +56,13 @@ public class JobTools {
           "parameters":{"type":"object","properties":{
             "matches":{"type":"array","items":{"type":"object","properties":{
               "job_id":{"type":"integer"},
-              "matched_skills":{"type":"array","items":{"type":"string"},"description":"Skills the job requires that the candidate profile shows"},
-              "missing_skills":{"type":"array","items":{"type":"string"},"description":"Skills the job requires that the candidate profile does not show"},
-              "min_years":{"type":"integer","description":"Least years of experience asked for. 0 for fresher or graduate roles. Leave out if not stated."},
+              "matched_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile shows. Together with missing_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones."},
+              "missing_skills":{"type":"array","items":{"type":"string"},"description":"Required skills that the candidate profile does not show. Together with matched_skills, list every required technical skill from the 'Required' section, up to 12, not just the main ones."},
+              "min_years":{"type":"integer","description":"Least years of experience asked for, as a plain number. 0 for fresher or graduate roles. -1 if the posting does not say."},
+              "level":{"type":"string","enum":["FRESHER","JUNIOR","MID","SENIOR"],"description":"How senior the role is, judged from the wording. For example 'strong experience' or 'mentor junior developers' means MID or SENIOR."},
               "location_fit":{"type":"string","enum":["MATCH","REMOTE","DIFFERENT","UNKNOWN"]},
               "reason":{"type":"string","description":"One or two plain sentences to the candidate, as 'you': why this fits and the main concern."}},
-              "required":["job_id","matched_skills","missing_skills","location_fit","reason"]}}},
+              "required":["job_id","matched_skills","missing_skills","min_years","level","location_fit","reason"]}}},
             "required":["matches"]}},
          {"name":"finish",
           "description":"End the search when you have saved good matches or there is nothing more to find.",
@@ -137,9 +138,10 @@ public class JobTools {
             List<String> have = skills(m.path("matched_skills"));
             List<String> missing = new ArrayList<>(skills(m.path("missing_skills")));
             missing.removeIf(s -> have.stream().anyMatch(s::equalsIgnoreCase));
-            Integer years = m.path("min_years").isNumber() ? m.get("min_years").asInt() : null;
-            var score = ScoreCalculator.score(have.size(), missing.size(), years, run.getMaxYears(), fit(m));
-            store.saveMatch(run, seen.get(id), score, have, missing, years, m.path("reason").asText(""));
+            Integer years = years(m.path("min_years"));
+            JobLevel level = level(m);
+            var score = ScoreCalculator.score(have.size(), missing.size(), years, level, run.getMaxYears(), fit(m));
+            store.saveMatch(run, seen.get(id), score, have, missing, years, level, m.path("reason").asText(""));
             saved.add(id);
             count++;
         }
@@ -163,11 +165,36 @@ public class JobTools {
         return unique.values().stream().limit(15).toList();
     }
 
+    // Gemini sometimes sends min_years as text ("5+", "3 years", "2-5") instead of a number.
+    // Takes the first whole number; -1 ("not stated"), other negatives, and anything without a number give null.
+    // Example: "2-5" -> 2, "5+" -> 5, -1 -> null, "not stated" -> null.
+    static Integer years(JsonNode node) {
+        Integer value = null;
+        if (node.isNumber()) {
+            value = node.asInt();
+        } else if (node.isTextual()) {
+            var found = java.util.regex.Pattern.compile("-?\\d+").matcher(node.asText()); // "-?" so "-1" stays -1
+            if (found.find()) {
+                try { value = Integer.parseInt(found.group()); } catch (NumberFormatException e) { return null; } // too long
+            }
+        }
+        return value == null || value < 0 ? null : value;
+    }
+
     private static LocationFit fit(JsonNode m) {
         try {
             return LocationFit.valueOf(m.path("location_fit").asText("UNKNOWN").toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             return LocationFit.UNKNOWN;
+        }
+    }
+
+    // Missing or unknown level gives null, which the score treats as "not stated".
+    private static JobLevel level(JsonNode m) {
+        try {
+            return JobLevel.valueOf(m.path("level").asText("").trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 

@@ -14,8 +14,16 @@ export function posted(iso) {
   return days < 31 ? `Posted ${days} day${days === 1 ? '' : 's'} ago` : 'Posted over a month ago'
 }
 
-export function experience(years) {
-  if (years === null || years === undefined) return 'Experience not stated'
+// When the posting gives no years, show the level Gemini judged from the wording instead.
+const LEVEL_TEXT = {
+  FRESHER: 'Fresher role',
+  JUNIOR: 'Junior role, no years given',
+  MID: 'Mid-level role, no years given',
+  SENIOR: 'Senior role, no years given',
+}
+
+export function experience(years, level) {
+  if (years === null || years === undefined) return LEVEL_TEXT[level] ?? 'Experience not stated'
   return years === 0 ? 'Freshers can apply' : `Asks for ${years}+ year${years === 1 ? '' : 's'}`
 }
 

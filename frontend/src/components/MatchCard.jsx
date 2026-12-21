@@ -32,7 +32,7 @@ function Skills({ label, skills, className }) {
 
 export default function MatchCard({ match: m, isNew, onHide }) {
   const pay = salary(m.salaryMin, m.salaryMax)
-  const facts = [experience(m.minYears), pay && (m.salaryEstimated ? `${pay} (estimate)` : pay), posted(m.postedAt)].filter(Boolean)
+  const facts = [experience(m.minYears, m.level), pay && (m.salaryEstimated ? `${pay} (estimate)` : pay), posted(m.postedAt)].filter(Boolean)
   const safeUrl = /^https?:\/\//.test(m.url ?? '') ? m.url : null // never open odd links such as javascript:
 
   return (

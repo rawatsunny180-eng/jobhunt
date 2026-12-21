@@ -58,7 +58,7 @@ class JobAgentTest {
 
         // 1 of 2 skills = 30, fresher = 25, same city = 15. The repeated "java" is not counted as missing.
         verify(store).saveMatch(eq(run), any(), eq(new ScoreCalculator.Score(30, 25, 15)),
-                eq(List.of("Java")), eq(List.of("Docker")), eq(0), eq("ok"));
+                eq(List.of("Java")), eq(List.of("Docker")), eq(0), isNull(), eq("ok")); // no level sent = null
         verify(store).finish(1L, "Done");
     }
 
@@ -68,7 +68,7 @@ class JobAgentTest {
                 call("save_matches", "{\"matches\":[{\"job_id\":999,\"matched_skills\":[],\"missing_skills\":[]}]}"),
                 call("finish", "{\"summary\":\"Nothing\"}"));
         agent.run(run, "Bearer x");
-        verify(store, never()).saveMatch(any(), any(), any(), any(), any(), any(), any());
+        verify(store, never()).saveMatch(any(), any(), any(), any(), any(), any(), any(), any());
     }
 
     @Test

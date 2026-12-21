@@ -53,7 +53,7 @@ public class RunStore {
 
     @Transactional
     public void saveMatch(SearchRun run, Job job, ScoreCalculator.Score score, List<String> have, List<String> missing,
-            Integer minYears, String reason) {
+            Integer minYears, JobLevel level, String reason) {
         JobMatch m = matches.findByUserIdAndJobId(run.getUserId(), job.getId()).orElseGet(JobMatch::new);
         m.setUserId(run.getUserId());
         m.setJob(job);
@@ -65,6 +65,7 @@ public class RunStore {
         m.setMatchedSkills(have);
         m.setMissingSkills(missing);
         m.setMinYears(minYears);
+        m.setLevel(level);
         m.setReason(reason);
         m.setUpdatedAt(Instant.now());
         matches.save(m);
